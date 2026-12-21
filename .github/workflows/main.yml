@@ -34,3 +34,6 @@ jobs:
         
       - name: secure 
         run: echo "security checks performed" 
+
+      - name: deploy
+        run: echo "code is deployed"

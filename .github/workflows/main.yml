@@ -35,5 +35,8 @@ jobs:
       - name: secure 
         run: echo "security checks performed" 
 
+      - name: Rollback
+        run: echo "rollback done"
+
       - name: deploy
         run: echo "code is deployed"

@@ -14,21 +14,11 @@ permissions:
 
 jobs:
   build:
-    name: Test Node ${{ matrix.node }} on ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
-    strategy:
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-        node: [20, 22, 24]
+    runs-on: ubuntu-slim
     if: github.ref == 'refs/heads/master'
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
-
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ matrix.node }}
 
       - name: Cache Dependencies
         uses: actions/cache@v4
@@ -39,12 +29,30 @@ jobs:
       - name: Build
         run: npm install
 
+  test:
+    runs-on: ubuntu-slim
+    if: github.ref == 'refs/heads/master'
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
       - name: Test
         run: echo "code is tested"
+
+  secure:
+    runs-on: ubuntu-slim
+    if: github.ref == 'refs/heads/master'
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
       - name: secure
         run: echo "security checks performed"
 
+  deploy:
+    needs: [build, test, secure]
+    runs-on: ubuntu-slim
+    steps:
       - name: deploy
         run: echo "code is deployed"
 

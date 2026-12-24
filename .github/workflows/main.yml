@@ -39,5 +39,6 @@ jobs:
       - name: deploy
         run: echo "code is deployed"
 
-      - name: Rollback if failure()
+      - name: Rollback 
+        if failure()
         run : echo "rollback done"

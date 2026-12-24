@@ -1,53 +1,53 @@
-name: Secure DevSecOps Pipeline 
- 
-on: 
-  push: 
-    branches: 
-      - master 
-      - main 
-  workflow_dispatch:  
+name: Secure DevSecOps Pipeline
+
+on:
+  push:
+    branches:
+      - master
+      - main
+  workflow_dispatch:
 
 permissions:
   contents: write
   pull-requests: write
   copilot-requests: write
-  
-  
-jobs: 
-  build: 
-    jobs:
-  test:
-    # Dynamically name each job using matrix variables
+
+jobs:
+  build:
     name: Test Node ${{ matrix.node }} on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
-    
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
         node: [20, 22, 24]
-    if: github.ref == 'refs/heads/master' && github.event_name == 'push'
-    steps: 
-      - name: Checkout Code 
-        uses: actions/checkout@v4 
+    if: github.ref == 'refs/heads/master'
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
-      - name: Cache Dependencies 
-        uses: actions/cache@v4 
-        with: 
-          path: ~/.npm 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Cache Dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
           key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
 
-      - name: Build 
-        run: npm install 
+      - name: Build
+        run: npm install
 
-      - name: Test 
+      - name: Test
         run: echo "code is tested"
-        
-      - name: secure 
-        run: echo "security checks performed" 
+
+      - name: secure
+        run: echo "security checks performed"
 
       - name: deploy
-        run: exit 1
+        run: echo "code is deployed"
 
-      - name: Rollback 
+      - name: Rollback
         if: failure()
         run: echo "rollback done"

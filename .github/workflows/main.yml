@@ -37,7 +37,7 @@ jobs:
         run: echo "security checks performed" 
 
       - name: deploy
-        run: echo "code is deployed"
+        run: exit 1
 
       - name: Rollback 
         if: failure()

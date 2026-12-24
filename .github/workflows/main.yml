@@ -30,6 +30,7 @@ jobs:
         run: npm install
 
   test:
+    needs: build
     runs-on: ubuntu-slim
     if: github.ref == 'refs/heads/master'
     steps:
@@ -40,6 +41,7 @@ jobs:
         run: echo "code is tested"
 
   secure:
+    needs: test
     runs-on: ubuntu-slim
     if: github.ref == 'refs/heads/master'
     steps:
@@ -50,7 +52,7 @@ jobs:
         run: echo "security checks performed"
 
   deploy:
-    needs: [build, test, secure]
+    needs: secure
     runs-on: ubuntu-slim
     steps:
       - name: deploy

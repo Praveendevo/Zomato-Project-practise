@@ -16,7 +16,7 @@ permissions:
 jobs: 
   build: 
     runs-on: ubuntu-slim
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: github.ref == 'refs/heads/master' && github.event_name == 'push'
     steps: 
       - name: Checkout Code 
         uses: actions/checkout@v4 
@@ -40,5 +40,5 @@ jobs:
         run: echo "code is deployed"
 
       - name: Rollback 
-        if failure()
-        run : echo "rollback done"
+        if: failure()
+        run: echo "rollback done"
